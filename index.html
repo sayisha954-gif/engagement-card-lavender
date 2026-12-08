@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Engagement Invitation — Ayisha Sultan Khan &amp; Mohammed Riyan Shaik</title>
+
+  <meta property="og:title" content="Engagement Invitation — Ayisha & Riyan" />
+  <meta property="og:description" content="Together with their families, we cordially invite you to the Engagement of Ayisha Sultan Khan & Mohammed Riyan Shaik on Sunday, 14th March 2027 at 12:00 PM." />
+  <meta property="og:image" content="cover.PNG" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at center, #3b2447 0%, #190d21 100%);
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      color: #f6effa;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 2 / 3;
+      -webkit-perspective: 1800px;
+      perspective: 1800px;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(224, 186, 112, 0.4);
+      background: #4b2f59;
+    }
+
+    .inner-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.8s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .stage.open .inner-card {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .inner-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+    }
+
+    .stage.open .doors {
+      pointer-events: none;
+    }
+
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      transition: -webkit-transform 1.35s cubic-bezier(0.32, 0.08, 0.24, 1),
+                  transform 1.35s cubic-bezier(0.32, 0.08, 0.24, 1),
+                  opacity 0.5s ease 1.15s;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .door-left {
+      left: 0;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+      -webkit-transform-origin: left center;
+      transform-origin: left center;
+    }
+
+    .door-right {
+      right: 0;
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 14px;
+      -webkit-transform-origin: right center;
+      transform-origin: right center;
+    }
+
+    .door img {
+      position: absolute;
+      top: 0;
+      width: 200%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .door-left img {
+      left: 0;
+    }
+
+    .door-right img {
+      left: -100%;
+    }
+
+    .stage.open .door-left {
+      -webkit-transform: rotateY(-135deg);
+      transform: rotateY(-135deg);
+      opacity: 0;
+    }
+
+    .stage.open .door-right {
+      -webkit-transform: rotateY(135deg);
+      transform: rotateY(135deg);
+      opacity: 0;
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      background: rgba(34, 18, 43, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(228, 193, 122, 0.75);
+      color: #fbf2ff;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      animation: pulseHint 2.2s infinite ease-in-out;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage.open .tap-hint {
+      opacity: 0;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 410px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.7s ease 0.9s, transform 0.7s ease 0.9s;
+    }
+
+    .actions.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn {
+      flex: 1 1 140px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      border: 1px solid rgba(228, 193, 122, 0.65);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e2be76 0%, #b98d46 100%);
+      color: #211029;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6effa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="cardStage" role="button" tabindex="0" aria-label="Tap to open engagement invitation">
+    <div class="inner-card">
+      <img
+        id="cardImg"
+        src="card.PNG"
+        alt="Engagement Invitation of Ayisha Sultan Khan and Mohammed Riyan Shaik — Sunday, 14th March 2027 at 12:00 PM, SMP Marriage Hall, Pallavaram, Chennai"
+      />
+    </div>
+
+    <div class="doors" id="doors">
+      <div class="door door-left">
+        <img class="cover-img" src="cover.PNG" alt="" />
+      </div>
+      <div class="door door-right">
+        <img class="cover-img" src="cover.PNG" alt="" />
+      </div>
+    </div>
+
+    <div class="tap-hint" id="tapHint">Tap Seal to Open</div>
+  </div>
+
+  <div class="actions" id="actionBar">
+    <a
+      class="btn btn-primary"
+      href="https://www.google.com/maps/search/?api=1&query=SMP+Marriage+Hall+Pallavaram+Thuraipakkam+Rd+Near+Vels+College+Signal+Pallavaram+Chennai"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      📍 Venue Map
+    </a>
+    <a
+      class="btn btn-secondary"
+      href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Engagement%3A+Ayisha+Sultan+Khan+%26+Mohammed+Riyan+Shaik&dates=20270314T063000Z/20270314T093000Z&details=In+sha+Allah%2C+your+presence+will+make+our+joy+complete.&location=SMP+Marriage+Hall%2C+Pallavaram-Thuraipakkam+Rd%2C+Near+Vels+College+Signal%2C+Pallavaram%2C+Chennai"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      📅 Save Date
+    </a>
+    <button class="btn btn-secondary" id="replayBtn" type="button">
+      ↺ Replay
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('cardStage');
+      const doors = document.getElementById('doors');
+      const actionBar = document.getElementById('actionBar');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // Fallback if an image is named .png, .jpg, or .JPG instead of .PNG
+      function attachFallback(imgEl, baseName) {
+        const candidates = [baseName + '.PNG', baseName + '.png', baseName + '.jpg', baseName + '.JPG'];
+        let idx = 0;
+        imgEl.addEventListener('error', function () {
+          idx += 1;
+          if (idx < candidates.length) {
+            imgEl.src = candidates[idx];
+          }
+        });
+      }
+
+      attachFallback(document.getElementById('cardImg'), 'card');
+      document.querySelectorAll('.cover-img').forEach(function (el) {
+        attachFallback(el, 'cover');
+      });
+
+      function openCard() {
+        if (!stage.classList.contains('open')) {
+          stage.classList.add('open');
+          actionBar.classList.add('visible');
+        }
+      }
+
+      function closeCard() {
+        stage.classList.remove('open');
+        actionBar.classList.remove('visible');
+      }
+
+      doors.addEventListener('click', openCard);
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
+      });
+
+      replayBtn.addEventListener('click', closeCard);
+    })();
+  </script>
+</body>
+</html>
