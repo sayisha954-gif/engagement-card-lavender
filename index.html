@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayisha &amp; Riyan | Engagement Invitation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1b1026;
+      font-family: Georgia, "Times New Roman", serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 12px;
+      color: #f6ecff;
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #271536;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(243, 223, 158, 0.5);
+    }
+
+    .card-body {
+      width: 100%;
+      padding-bottom: 18px;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.85s ease 0.35s, transform 0.85s ease 0.35s;
+    }
+
+    .card-shell.open .card-body {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .actions {
+      padding: 14px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #cfa349, #f3df9e, #b5842c);
+      color: #241232;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6ecff;
+      border: 1px solid rgba(235, 204, 128, 0.65);
+    }
+
+    .cover-doors {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      cursor: pointer;
+      perspective: 1300px;
+    }
+
+    .card-shell.open .cover-doors {
+      pointer-events: none;
+    }
+
+    .door {
+      position: absolute;
+      inset: 0;
+      background: url("cover.PNG") center / cover no-repeat;
+      transition: transform 1.2s cubic-bezier(0.72, 0, 0.22, 1), opacity 0.45s ease 0.85s;
+      will-change: transform, opacity;
+    }
+
+    .door-left {
+      clip-path: inset(0 50% 0 0);
+      transform-origin: left center;
+    }
+
+    .door-right {
+      clip-path: inset(0 0 0 50%);
+      transform-origin: right center;
+    }
+
+    .card-shell.open .door-left {
+      transform: rotateY(-88deg);
+      opacity: 0;
+    }
+
+    .card-shell.open .door-right {
+      transform: rotateY(88deg);
+      opacity: 0;
+    }
+
+    .seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      background: rgba(39, 21, 54, 0.88);
+      color: #f3df9e;
+      border: 1.5px solid rgba(243, 223, 158, 0.9);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.3s ease;
+    }
+
+    .card-shell.open .seal-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card-shell" id="cardShell">
+    <section class="card-body" aria-label="Engagement Invitation">
+      <img src="card.PNG" alt="Engagement Invitation Card" class="card-img" />
+      <div class="actions">
+        <a
+          class="btn btn-gold"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Engagement+of+Ayisha+Sultan+Khan+%26+Mohammed+Riyan+Shaik&dates=20270314T063000Z/20270314T103000Z&details=In+sha+Allah%2C+your+presence+will+make+our+joy+complete.&location=SMP+Marriage+Hall%2C+Pallavaram-Thuraipakkam+Rd%2C+Near+Vels+College+Signal%2C+Chennai"
+          target="_blank"
+          rel="noopener"
+        >
+          🗓️ Save the Date
+        </a>
+        <a
+          class="btn btn-outline"
+          href="https://www.google.com/maps/search/?api=1&query=SMP+Marriage+Hall+Pallavaram-Thuraipakkam+Rd+Near+Vels+College+Signal+Chennai"
+          target="_blank"
+          rel="noopener"
+        >
+          📍 View Venue
+        </a>
+      </div>
+    </section>
+
+    <div class="cover-doors" id="coverDoors" role="button" tabindex="0" aria-label="Open invitation">
+      <div class="door door-left"></div>
+      <div class="door door-right"></div>
+    </div>
+
+    <button class="seal-btn" id="sealBtn" type="button">Tap Seal to Open</button>
+  </main>
+
+  <script>
+    const cardShell = document.getElementById("cardShell");
+    const coverDoors = document.getElementById("coverDoors");
+    const sealBtn = document.getElementById("sealBtn");
+
+    function openDoors() {
+      cardShell.classList.add("open");
+    }
+
+    coverDoors.addEventListener("click", openDoors);
+    sealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDoors();
+    });
+  </script>
+</body>
+</html>
